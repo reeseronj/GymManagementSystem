@@ -1,27 +1,32 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package gymmanagementsystem;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
-
-/**
- *
- * @author admin
- */
 public class MyConnection {
-    public static Connection getConnection(){
+
+    // METHOD TO CONNECT TO MYSQL DATABASE
+    public static Connection getConnection() {
         Connection con = null;
+
         try {
+            // Load MySQL Driver
             Class.forName("com.mysql.cj.jdbc.Driver");
-            con = DriverManager.getConnection("jdbc:mysql://localhost/akisgym","root","");
-        } catch (Exception ex) {
-            System.out.println(ex.getMessage());
+
+            // Database connection
+            con = DriverManager.getConnection(
+                    "jdbc:mysql://localhost:3306/db_gms?useSSL=false&serverTimezone=UTC&autoReconnect=true",
+                    "root",
+                    ""
+            );
+
+            System.out.println("DATABASE CONNECTED SUCCESSFULLY");
+
+        } catch (ClassNotFoundException | SQLException ex) {
+            System.out.println("DATABASE CONNECTION ERROR: " + ex.getMessage());
         }
+
         return con;
     }
-    
 }
